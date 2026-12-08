@@ -38,7 +38,7 @@ def render(results: dict) -> None:
         f"for late orders versus {_p(om['p_negative_if_ontime'])} on time.",
         f"**Lateness is concentrated.** {_p(b['late_rate_delivered'])} of deliveries are late overall; the worst large "
         f"states are {worst_txt}.",
-        (f"**Late first orders cut repeat purchases.** " if rep_sig else "**No clear retention penalty yet.** ")
+        ("**Late first orders cut repeat purchases.** " if rep_sig else "**No clear retention penalty yet.** ")
         + f"Customers whose first order arrived late re-ordered within 180 days at {_p(rp['repeat_rate_late'], 2)} versus "
         f"{_p(rp['repeat_rate_ontime'], 2)} (difference {rp['diff'] * 100:+.2f} pts, 95% CI {rp['diff_ci'][0] * 100:+.2f} to "
         f"{rp['diff_ci'][1] * 100:+.2f}; logistic regression odds ratio {rp['logit_odds_ratio']:.2f}, p = "
