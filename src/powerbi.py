@@ -5,8 +5,6 @@ model + PBIR report) and a Python-rendered preview of the overview page.
 """
 from __future__ import annotations
 
-from pathlib import Path
-
 import matplotlib
 
 matplotlib.use("Agg")
@@ -140,21 +138,29 @@ def render_preview() -> None:
     fig = plt.figure(figsize=(16, 9), facecolor="#f3f2f1")
     for i, (label, value) in enumerate(kpis.items()):
         ax = fig.add_axes([0.01 + i * 0.165, 0.86, 0.155, 0.12])
-        ax.set_facecolor("white"); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_facecolor("white")
+        ax.set_xticks([])
+        ax.set_yticks([])
         ax.text(0.5, 0.58, value, ha="center", va="center", fontsize=20, fontweight="bold", color="#252423")
         ax.text(0.5, 0.2, label, ha="center", va="center", fontsize=10, color="#605e5c")
     monthly = f[f.purchase_month >= "2017-01-01"].groupby("purchase_month").order_value.sum() / 1e6
-    ax = fig.add_axes([0.04, 0.47, 0.44, 0.33]); ax.plot(monthly.index, monthly.values, color="#118DFF", lw=2)
+    ax = fig.add_axes([0.04, 0.47, 0.44, 0.33])
+    ax.plot(monthly.index, monthly.values, color="#118DFF", lw=2)
     ax.set_title("GMV by month (R$ millions)", loc="left", fontsize=11)
     state = f.groupby("customer_state").is_late.mean().sort_values().tail(12) * 100
-    ax = fig.add_axes([0.55, 0.47, 0.43, 0.33]); ax.barh(state.index, state.values, color="#118DFF")
+    ax = fig.add_axes([0.55, 0.47, 0.43, 0.33])
+    ax.barh(state.index, state.values, color="#118DFF")
     ax.set_title("Late-delivery rate by customer state (%)", loc="left", fontsize=11)
     bucket = f.groupby("delay_bucket").review_score.mean()
-    ax = fig.add_axes([0.04, 0.05, 0.44, 0.34]); ax.bar([b[2:] for b in bucket.index], bucket.values, color="#118DFF")
-    ax.set_title("Average review by delivery delay", loc="left", fontsize=11); ax.tick_params(axis="x", labelsize=8)
+    ax = fig.add_axes([0.04, 0.05, 0.44, 0.34])
+    ax.bar([b[2:] for b in bucket.index], bucket.values, color="#118DFF")
+    ax.set_title("Average review by delivery delay", loc="left", fontsize=11)
+    ax.tick_params(axis="x", labelsize=8)
     cat = f.groupby("main_category").order_value.sum().sort_values().tail(10) / 1e6
-    ax = fig.add_axes([0.62, 0.05, 0.36, 0.34]); ax.barh(cat.index, cat.values, color="#118DFF")
-    ax.set_title("GMV by product category (R$ millions)", loc="left", fontsize=11); ax.tick_params(axis="y", labelsize=8)
+    ax = fig.add_axes([0.62, 0.05, 0.36, 0.34])
+    ax.barh(cat.index, cat.values, color="#118DFF")
+    ax.set_title("GMV by product category (R$ millions)", loc="left", fontsize=11)
+    ax.tick_params(axis="y", labelsize=8)
     for a in fig.axes[6:]:
         a.spines[["top", "right"]].set_visible(False)
     fig.text(0.99, 0.005, "Python preview of the Power BI 'Overview' page layout (same data and measures)",

@@ -1,5 +1,7 @@
 # Olist Marketplace: Retention, Customer Lifetime Value and Delivery Experience
 
+[![CI](https://github.com/SameeulKhondokerJisan/olist-ecommerce-retention-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/SameeulKhondokerJisan/olist-ecommerce-retention-analytics/actions/workflows/ci.yml)
+
 **Why do Olist customers not come back, and what should the business fix first?** This project builds a
 SQL warehouse from Olist's public marketplace data (98,198 orders, 2016-09 to 2018-08),
 measures how delivery performance shapes reviews and repeat purchases, segments customers, forecasts
@@ -71,6 +73,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make all        # download data, build warehouse, run analysis, execute notebook, run tests
 ```
+
+The unit tests run without the data download (`make test`, a few seconds). GitHub Actions runs them, with `ruff check .`, on every push and pull request.
 
 ## Project structure
 
